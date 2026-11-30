@@ -1,0 +1,21 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net8.0-windows</TargetFramework>
+    <UseWindowsForms>true</UseWindowsForms>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>disable</Nullable>
+    <RootNamespace>SpeechApp</RootNamespace>
+    <AssemblyName>SpeechApp</AssemblyName>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <!-- Windows konuşma API'si (TTS + Windows konuşma tanıma) -->
+    <PackageReference Include="System.Speech" Version="8.0.0" />
+    <!-- Çevrimdışı Türkçe konuşma tanıma için Vosk + mikrofon kaydı için NAudio -->
+    <PackageReference Include="Vosk" Version="0.3.38" />
+    <PackageReference Include="NAudio" Version="2.2.1" />
+  </ItemGroup>
+
+</Project>
