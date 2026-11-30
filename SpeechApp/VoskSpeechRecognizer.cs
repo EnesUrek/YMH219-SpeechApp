@@ -40,7 +40,7 @@ public class VoskSpeechRecognizer : ISpeechRecognizer
             throw new DirectoryNotFoundException(
                 "Vosk model klasörü bulunamadı veya geçersiz:\n" + ModelPath +
                 "\n\nhttps://alphacephei.com/vosk/models adresinden 'vosk-model-small-tr-0.3' modelini indirip " +
-                "zip'ten çıkarın ve 'Model Klasörü Seç' ile seçin.");
+                "zip'ten çıkarın ('Tümünü ayıkla') ve içinde final.mdl dosyası bulunan klasörü 'Model Klasörü Seç' ile seçin.");
         }
 
         if (WaveInEvent.DeviceCount == 0)
@@ -148,9 +148,13 @@ public class VoskSpeechRecognizer : ISpeechRecognizer
 
     private static bool IsValidModelFolder(string path)
     {
-        return !string.IsNullOrWhiteSpace(path)
-               && Directory.Exists(path)
-               && (Directory.Exists(Path.Combine(path, "am")) || File.Exists(Path.Combine(path, "conf", "model.conf")));
+        if (string.IsNullOrWhiteSpace(path) || !Directory.Exists(path)) return false;
+
+        // Yeni modellerde am/ ve conf/ klasörleri bulunur; eski modellerde (örn. vosk-model-small-tr-0.3)
+        // final.mdl, HCLr.fst gibi dosyalar doğrudan model klasöründedir. İki yapı da desteklenir.
+        return Directory.Exists(Path.Combine(path, "am"))
+               || File.Exists(Path.Combine(path, "conf", "model.conf"))
+               || File.Exists(Path.Combine(path, "final.mdl"));
     }
 
     public void Dispose()

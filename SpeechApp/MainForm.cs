@@ -223,7 +223,7 @@ public class MainForm : Form
 
     private void BtnModel_Click(object sender, EventArgs e)
     {
-        using var dialog = new FolderBrowserDialog { Description = "Vosk model klasörünü seçin (içinde 'am' ve 'conf' klasörleri olmalı)" };
+        using var dialog = new FolderBrowserDialog { Description = "Vosk model klasörünü seçin (içinde final.mdl dosyası veya 'am' klasörü olmalı)" };
         if (dialog.ShowDialog(this) == DialogResult.OK)
         {
             _voskRecognizer.ModelPath = dialog.SelectedPath;
